@@ -8,7 +8,7 @@
 <link rel="alternate" hreflang="en" href="https://nitin14999.github.io/Nitin_Mahankali/projects/nh3-h2-combustion.html">
 <link rel="alternate" hreflang="de" href="https://nitin14999.github.io/Nitin_Mahankali/de/projects/nh3-h2-combustion.html">
 <link rel="alternate" hreflang="x-default" href="https://nitin14999.github.io/Nitin_Mahankali/projects/nh3-h2-combustion.html">
-<meta name="description" content="Fallstudie: Verbrennung von Ammoniak-Wasserstoff-Gemischen in einem Schiffsmotor auf dem Motorprüfstand: Zylinderdruck, Brennverlaufsanalyse in Python und Abgasanalyse am INP Greifswald.">
+<meta name="description" content="Fallstudie: NH₃/H₂-Gemischversuche an einem Schiffsmotor-Prüfstand am INP Greifswald – Versuchsplanung, Datenprotokollierung und ein Python-Workflow zur Brennverlaufsanalyse auf Basis öffentlicher Motordaten.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -126,8 +126,8 @@ h1,h2,h3,p,li,small,.col div,.rig{hyphens:auto;-webkit-hyphens:auto;overflow-wra
 <header class="band">
 <div class="wrap">
 <div class="kicker">Fallstudie · INP Greifswald · Wissenschaftlicher Mitarbeiter · laufend</div>
-<h1>NH₃/H₂-Verbrennung in einem Schiffsmotor auf dem Prüfstand</h1>
-<p class="lede">Kontrollierte Verbrennungsversuche mit Ammoniak-Wasserstoff-Gemischen in einem Verbrennungsmotor für eine ammoniakbetriebene Yacht. Kurbelwinkelaufgelöster Zylinderdruck, Drehmoment vom Prüfstand und Abgasanalyse werden in einem Python-Workflow zusammengeführt, um die Kraftstoffzusammensetzung mit Verbrennungsverhalten, Leistung und Emissionen zu verknüpfen.</p>
+<h1>NH₃/H₂-Motorverbrennung: Versuchsplanung und Analyse von Verbrennungsdaten</h1>
+<p class="lede">Verbrennungsversuche mit Ammoniak-Wasserstoff-Gemischen in einem Verbrennungsmotor für eine ammoniakbetriebene Yacht, durchgeführt am Motorprüfstand des INP. Ich habe den Versuchsplan vorbereitet, die Versuche begleitet und Daten protokolliert. Parallel entwickle ich einen Python-Workflow für Zylinderdruck- und Brennverlaufsanalyse auf Basis öffentlicher Motordatensätze und selbst erzeugter Daten.</p>
 <div class="figs">
 <div><b>NH₃ + H₂</b><span>Kraftstoffgemisch</span></div>
 <div><b>p(θ)</b><span>Zylinderdruck über Kurbelwinkel</span></div>
@@ -193,8 +193,8 @@ h1,h2,h3,p,li,small,.col div,.rig{hyphens:auto;-webkit-hyphens:auto;overflow-wra
 </div>
 <div>
 <h2>Rolle</h2>
-<p>Wissenschaftlicher Mitarbeiter am Motorprüfstand. Aufgaben: Literaturrecherche zu NH₃ und H₂ als Motorkraftstoffe, kontrollierte Verbrennungsversuche auf dem Prüfstand, Zylinderdruck- und Abgasmessungen sowie ein Python-Workflow zur Aufbereitung und Analyse der Verbrennungsdaten.</p>
-<p class="note">Die Versuche laufen. Quantitative Ergebnisse folgen, sobald sie veröffentlicht werden dürfen.</p>
+<p>Wissenschaftlicher Mitarbeiter. Aufgaben: Literaturrecherche zu NH₃ und H₂ als Motorkraftstoffe; Vorbereitung des Versuchsplans (welche Versuche, welche Ziele, welche Messgrößen); Begleitung der Versuche am Prüfstand und Datenprotokollierung; Entwicklung eines Python-Workflows zur Analyse von Verbrennungsdaten.</p>
+<p class="note">Die Motorversuche werden vom Prüfstandsteam durchgeführt. Die Originalmessdaten stehen mir nicht zur Verfügung; der Analyse-Workflow wird daher mit öffentlichen Motordatensätzen und selbst erzeugten Daten entwickelt und getestet.</p>
 </div>
 </div>
 </section>
@@ -267,7 +267,7 @@ h1,h2,h3,p,li,small,.col div,.rig{hyphens:auto;-webkit-hyphens:auto;overflow-wra
 <div class="wrap two">
 <div>
 <h2>Vom Druckverlauf zum Brennverlauf</h2>
-<p>Der Zylinderdruck wird über dem Kurbelwinkel aufgezeichnet und anschließend in Python (NumPy, Pandas, Matplotlib) verarbeitet. Der Heizverlauf ergibt sich aus dem ersten Hauptsatz der Thermodynamik:</p>
+<p>Der Zylinderdruck wird über dem Kurbelwinkel aufgezeichnet und anschließend in Python (NumPy, Pandas, Matplotlib) verarbeitet. Diesen Workflow entwickle ich mit öffentlichen Motordatensätzen und selbst erzeugten Druckverläufen. Der Heizverlauf ergibt sich aus dem ersten Hauptsatz der Thermodynamik:</p>
 <p class="eqn">dQ/dθ = γ/(γ−1) · p · dV/dθ + 1/(γ−1) · V · dp/dθ</p>
 <p>Daraus wertet der Workflow Brennverlauf, Verbrennungsschwerpunktlage und Stabilität aus und korreliert sie mit Kraftstoffzusammensetzung, Betriebspunkt, Drehmoment und Abgasemissionen.</p>
 </div>
@@ -275,10 +275,10 @@ h1,h2,h3,p,li,small,.col div,.rig{hyphens:auto;-webkit-hyphens:auto;overflow-wra
 <h2>Arbeitsumfang</h2>
 <ul class="learn">
 <li>Literaturrecherche zu Ammoniak und Wasserstoff als Motorkraftstoffe: Verbrennungseigenschaften, Vor- und Nachteile, Emissionspfade.</li>
-<li>Kontrollierte Verbrennungsversuche mit NH₃/H₂-Gemischen auf dem Motorprüfstand.</li>
-<li>Kurbelwinkelaufgelöste Zylinderdruckmessung und Messdatenerfassung.</li>
-<li>Abgasanalyse mit Schwerpunkt auf NOx und unverbranntem Ammoniak.</li>
-<li>Python-Workflows für Datenaufbereitung, Brennverlaufsanalyse und Visualisierung.</li>
+<li>Versuchsplanung für die NH₃/H₂-Gemischversuche: Versuchsmatrix, Ziele und Messgrößen.</li>
+<li>Begleitung der Versuche am Motorprüfstand und Datenprotokollierung.</li>
+<li>Verständnis der Messkette: Zylinderdruck, Kurbelwinkel, Drehmoment und Abgas (NOx, unverbranntes NH₃).</li>
+<li>Python-Workflow für Datenaufbereitung, Brennverlaufsanalyse und Visualisierung, entwickelt mit öffentlichen und selbst erzeugten Datensätzen.</li>
 <li>Korrelation von Kraftstoffzusammensetzung und Betriebsbedingungen mit Drehmoment und Verbrennungsverhalten.</li>
 </ul>
 </div>
@@ -296,11 +296,11 @@ h1,h2,h3,p,li,small,.col div,.rig{hyphens:auto;-webkit-hyphens:auto;overflow-wra
 <li>Emissionen aus der Ammoniakverbrennung (NOx, NH₃-Schlupf) müssen von Anfang an berücksichtigt werden, besonders im maritimen Einsatz.</li>
 </ul>
 <h2 style="margin-top:30px">Nächste Schritte</h2>
-<p>Versuchsmatrix abschließen, Verbrennung und Emissionen über Mischungsverhältnisse und Betriebspunkte kartieren und ein empfohlenes Betriebsfenster für den Yachtmotor bestimmen.</p>
+<p>Den Analyse-Workflow auf weitere öffentliche Datensätze anwenden, in Richtung 0D/1D-Motormodellierung erweitern und an der Versuchsplanung für weitere Mischungsverhältnisse und Betriebspunkte mitwirken.</p>
 </div>
 <div>
 <h2>Gezeigte Kompetenzen</h2>
-<div class="skills"><span>NH₃/H₂-Verbrennung</span><span>Verbrennungsmotoren</span><span>Motorprüfstand</span><span>Zylinderdruckindizierung</span><span>Brennverlaufsanalyse</span><span>Abgasanalyse</span><span>NOx</span><span>NH₃-Schlupf</span><span>Alternative Kraftstoffe</span><span>Messdatenerfassung</span><span>Python</span><span>NumPy · Pandas · Matplotlib</span><span>Schiffskraftstoffe</span></div>
+<div class="skills"><span>NH₃/H₂-Verbrennung</span><span>Verbrennungsmotoren</span><span>Versuchsplanung</span><span>Datenprotokollierung</span><span>Brennverlaufsanalyse</span><span>NH₃-Schlupf</span><span>Alternative Kraftstoffe</span><span>Python</span><span>NumPy · Pandas · Matplotlib</span><span>Schiffskraftstoffe</span></div>
 </div>
 </div>
 </section>

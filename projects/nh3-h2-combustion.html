@@ -8,7 +8,7 @@
 <link rel="alternate" hreflang="en" href="https://nitin14999.github.io/Nitin_Mahankali/projects/nh3-h2-combustion.html">
 <link rel="alternate" hreflang="de" href="https://nitin14999.github.io/Nitin_Mahankali/de/projects/nh3-h2-combustion.html">
 <link rel="alternate" hreflang="x-default" href="https://nitin14999.github.io/Nitin_Mahankali/projects/nh3-h2-combustion.html">
-<meta name="description" content="Case study: ammonia–hydrogen blend combustion in a marine IC engine on a dynamometer: in-cylinder pressure, heat-release analysis in Python and exhaust-gas analysis at INP Greifswald.">
+<meta name="description" content="Case study: NH₃/H₂ blend combustion tests on a marine IC-engine test bench at INP Greifswald – test planning, data logging, and a Python heat-release workflow developed on public engine data.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -125,8 +125,8 @@ footer{padding:30px max(5vw,16px);border-top:1px solid var(--rule);color:var(--m
 <header class="band">
 <div class="wrap">
 <div class="kicker">Case study · INP Greifswald · Research Scientist · Ongoing</div>
-<h1>NH₃ / H₂ combustion in a marine engine on the dynamometer</h1>
-<p class="lede">Controlled combustion experiments with ammonia–hydrogen blends in an internal combustion engine intended for an ammonia-fuelled yacht. Crank-angle-resolved in-cylinder pressure, dynamometer torque and exhaust-gas analysis are combined in a Python workflow to link fuel composition to combustion behaviour, performance and emissions.</p>
+<h1>NH₃ / H₂ engine combustion: test planning and combustion-data analysis</h1>
+<p class="lede">Combustion tests with ammonia–hydrogen blends in an internal combustion engine intended for an ammonia-fuelled yacht, run on the INP engine test bench. I prepared the test plan, observed the experiments and logged data. In parallel I am building a Python workflow for in-cylinder pressure and heat-release analysis, developed on public IC-engine datasets and self-generated data.</p>
 <div class="figs">
 <div><b>NH₃ + H₂</b><span>blended fuel</span></div>
 <div><b>p(θ)</b><span>in-cylinder pressure vs crank angle</span></div>
@@ -192,8 +192,8 @@ footer{padding:30px max(5vw,16px);border-top:1px solid var(--rule);color:var(--m
 </div>
 <div>
 <h2>Role</h2>
-<p>Research Scientist on the engine test bench. Responsibilities: literature review of NH₃ and H₂ as engine fuels, the controlled combustion experiments on the dynamometer, cylinder-pressure and exhaust-gas measurements, and a Python-based workflow for processing and analysing the combustion data.</p>
-<p class="note">Experiments are running. Quantitative results will be added once they can be published.</p>
+<p>Research Scientist. Responsibilities: literature review of NH₃ and H₂ as engine fuels; preparing the test plan (which experiments to run, the objectives and the quantities to look for); observing the experiments on the test bench and logging data; and developing a Python workflow for combustion-data analysis.</p>
+<p class="note">The engine tests are carried out by the test-bench team. The original measurement data are not available to me, so the analysis workflow is developed and tested on public engine datasets and self-generated data.</p>
 </div>
 </div>
 </section>
@@ -266,7 +266,7 @@ footer{padding:30px max(5vw,16px);border-top:1px solid var(--rule);color:var(--m
 <div class="wrap two">
 <div>
 <h2>From pressure trace to heat release</h2>
-<p>Cylinder pressure is recorded against crank angle, then processed in Python (NumPy, Pandas, Matplotlib). The apparent heat-release rate comes from the first law of thermodynamics:</p>
+<p>Cylinder pressure is recorded against crank angle, then processed in Python (NumPy, Pandas, Matplotlib). I am developing this workflow on public IC-engine datasets and self-generated pressure traces. The apparent heat-release rate comes from the first law of thermodynamics:</p>
 <p class="eqn">dQ/dθ = γ/(γ−1) · p · dV/dθ + 1/(γ−1) · V · dp/dθ</p>
 <p>From this the workflow evaluates heat-release behaviour, combustion phasing and stability, and correlates them with fuel composition, operating point, torque and exhaust emissions.</p>
 </div>
@@ -274,11 +274,10 @@ footer{padding:30px max(5vw,16px);border-top:1px solid var(--rule);color:var(--m
 <h2>Scope of work</h2>
 <ul class="learn">
 <li>Literature review of ammonia and hydrogen as engine fuels: combustion properties, benefits, drawbacks and emission pathways.</li>
-<li>Controlled combustion experiments with NH₃ / H₂ blends on the engine–dynamometer test bench.</li>
-<li>Crank-angle-resolved in-cylinder pressure measurement and data acquisition.</li>
-<li>Exhaust-gas analysis with a focus on NOx and unburned ammonia.</li>
-<li>Python workflows for data processing, heat-release analysis and visualisation.</li>
-<li>Correlation of fuel composition and operating conditions with torque and combustion behaviour.</li>
+<li>Test planning for the NH₃ / H₂ blend experiments: test matrix, objectives and target quantities.</li>
+<li>Observation of the experiments on the engine–dynamometer test bench and data logging.</li>
+<li>Understanding of the measurement chain: cylinder pressure, crank angle, torque and exhaust gas (NOx, unburned NH₃).</li>
+<li>Python workflow for data processing, heat-release analysis and visualisation, developed on public and self-generated datasets.</li>
 </ul>
 </div>
 </div>
@@ -295,11 +294,11 @@ footer{padding:30px max(5vw,16px);border-top:1px solid var(--rule);color:var(--m
 <li>Emissions from ammonia combustion (NOx, NH₃ slip) need to be considered from the start, especially for marine use.</li>
 </ul>
 <h2 style="margin-top:30px">Next steps</h2>
-<p>Complete the test matrix, map combustion and emissions across blend ratios and operating points, and identify a recommended operating window for the yacht engine.</p>
+<p>Apply the analysis workflow to further public datasets, extend it towards 0D/1D engine modelling, and contribute to test planning for further blend ratios and operating points.</p>
 </div>
 <div>
 <h2>Skills shown</h2>
-<div class="skills"><span>NH₃ / H₂ combustion</span><span>IC engines</span><span>Engine dynamometer</span><span>In-cylinder pressure</span><span>Heat-release analysis</span><span>Exhaust-gas analysis</span><span>NOx</span><span>NH₃ slip</span><span>Alternative fuels</span><span>Data acquisition</span><span>Python</span><span>NumPy · Pandas · Matplotlib</span><span>Marine fuels</span></div>
+<div class="skills"><span>NH₃ / H₂ combustion</span><span>IC engines</span><span>Test planning</span><span>Data logging</span><span>Heat-release analysis</span><span>NH₃ slip</span><span>Alternative fuels</span><span>Python</span><span>NumPy · Pandas · Matplotlib</span><span>Marine fuels</span></div>
 </div>
 </div>
 </section>
