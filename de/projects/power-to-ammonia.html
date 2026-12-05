@@ -100,7 +100,7 @@ h1,h2,h3,p,li,small,.col div,.rig{hyphens:auto;-webkit-hyphens:auto;overflow-wra
 <div class="wrap">
 <div class="kicker">Fallstudie · INP Greifswald · Wissenschaftlicher Mitarbeiter · seit 2024</div>
 <h1>Planung und Integration einer containerisierten Power-to-Ammonia-Pilotanlage</h1>
-<p class="lede">Von der leeren Fläche zur Anlage, die auf ihre ersten Versuche vorbereitet wird: Aufstellungsplan, Fundamente, Rohr- und Kabeltrassen, R&amp;I-Fließbilder, Ammoniakspeicher, Integration des PSA- und des Haber-Bosch-Synthesecontainers. Eine dynamische Synthesekampagne ist in Planung, Komponenten- und Anlagenmodelle sind in Entwicklung.</p>
+<p class="lede">Von der leeren Fläche zur Anlage, die auf ihre ersten Versuche vorbereitet wird: Aufstellungsplan, Standort- und Fundamentvorgaben, Rohr- und Kabeltrassen, R&amp;I-Fließbilder, Ammoniakspeicher, Integration des PSA- und des Haber-Bosch-Synthesecontainers. Eine dynamische Synthesekampagne ist in Planung, Komponenten- und Anlagenmodelle sind in Entwicklung.</p>
 <div class="figs">
 <div><b>&lt;150 bar</b><span>Auslegungsdruck (Grenze)</span></div>
 <div><b>&lt;600 °C</b><span>Auslegungstemperatur (Grenze)</span></div>
@@ -196,10 +196,10 @@ h1,h2,h3,p,li,small,.col div,.rig{hyphens:auto;-webkit-hyphens:auto;overflow-wra
 <li>Führung der schweren Energiekabel über das Testfeld zu jedem Container.</li></ul>
 <div class="kw"><span>Aufstellungsplan</span><span>Rohrtrassierung</span><span>Kabeltrassierung</span><span>Modulare Anlage</span></div></div>
 
-<div class="phase reveal"><div class="tag">Schnittstelle Bau</div><h3>Baugrund und Fundamente</h3>
-<ul><li>Baugrunduntersuchung des Standorts gemeinsam mit Bauingenieuren.</li>
-<li>Fundamentplanung für jeden Container nach Lasten und Position, anschließend Unterstützung beim Bau.</li></ul>
-<div class="kw"><span>Baugrundgutachten</span><span>Fundamentplanung</span><span>Baukoordination</span></div></div>
+<div class="phase reveal"><div class="tag">Schnittstelle Bau</div><h3>Standort- und Fundamentvorgaben</h3>
+<ul><li>Baugrundgutachten des Standorts ausgewertet und die Containergewichte zusammengestellt, um vorab zu prüfen, welche Container direkt auf dem Boden stehen können und welche ein Fundament brauchen; Streifen- und Schraubfundamente als Optionen betrachtet. Die endgültige Fundamentplanung haben die Bauingenieure erstellt.</li>
+<li>Da das Gutachten Grundwasser auswies, kurz geprüft, ob ein chemikalienbeständiger, nach Wasserhaushaltsgesetz (WHG) abgedichteter Boden nötig ist oder ein verdichteter Schotterunterbau ausreicht.</li></ul>
+<div class="kw"><span>Auswertung Baugrundgutachten</span><span>Fundament-Vorprüfung</span><span>Schnittstelle Bau</span></div></div>
 
 <div class="phase reveal"><div class="tag">Verfahrenstechnik</div><h3>Fließbilder, R&amp;I-Fließbilder und Schnittstellen des Testfelds</h3>
 <ul><li>Erstellung der Verfahrensfließbilder und R&amp;I-Fließbilder für das gesamte Testfeld, einschließlich Anbindung der Package-Units PSA (N₂) und HBS (Haber-Bosch-Synthese) an die Anlage.</li>
@@ -310,5 +310,8 @@ const tio=new IntersectionObserver(es=>{if(es[0].isIntersecting){tl.style.setPro
 tio.observe(tl);
 }
 </script>
+
+<script>window.TOUR={"steps": [{"x": 80, "y": 55, "w": 180, "h": 300, "t": "H₂- und N₂-Versorgung", "d": "Wasserstoff kommt aus der Elektrolyse, der PSA-Container erzeugt Stickstoff aus Luft. Mein Teil: Schnittstellen (Battery Limits) der Lieferpakete sowie mechanische und elektrische Integration des PSA-Containers."}, {"x": 318, "y": 168, "w": 130, "h": 98, "t": "Mischen und Verdichten", "d": "H₂ und N₂ werden im geplanten Verhältnis 1:1 bis 4:1 gemischt und auf Synthesedruck verdichtet."}, {"x": 484, "y": 86, "w": 272, "h": 238, "t": "Haber-Bosch-Synthesecontainer", "d": "Zwei katalytische Reaktoren (R-1, R-2) mit internem Wärmeübertrager. Mein DoE-Plan für den dynamischen Betrieb variiert Druck, Temperatur, Durchfluss (inkl. Lastwechsel) und H₂:N₂-Verhältnis und erfasst Umsatz, Temperaturprofile, An-/Abfahrverhalten und Energiebedarf."}, {"x": 330, "y": 14, "w": 582, "h": 244, "t": "Abscheidung und Rückführung", "d": "Ammoniak wird kondensiert und abgeschieden. Nicht umgesetztes H₂ und N₂ geht zurück in den Kreislauf."}, {"x": 752, "y": 302, "w": 186, "h": 96, "t": "Druckverflüssigte NH₃-Lagerung", "d": "Ich habe das Speicherkonzept ausgewählt, den Container spezifiziert und bestellt."}, {"x": 14, "y": 8, "w": 932, "h": 404, "t": "Meine Rolle im Testfeld", "d": "Aufstellungsplanung, Fließbilder und R&I, Beschaffung, Containerintegration, HAZOP-Maßnahmen und DoE-Plan. Parallel: ein Python-Systemmodell auf Basis von Literaturdaten (in Arbeit). Die Versuchskampagne selbst ist noch in Vorbereitung."}], "ui": {"prev": "Vorheriger Schritt", "next": "Nächster Schritt", "play": "▶ Tour abspielen", "pause": "❚❚ Pause", "step": "Schritt"}, "interval": 6500};</script>
+<script src="../../diagram-tour.js"></script>
 </body>
 </html>

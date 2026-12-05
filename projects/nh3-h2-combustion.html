@@ -312,5 +312,8 @@ const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){e
 els.forEach(el=>io.observe(el));
 }
 </script>
+
+<script>window.TOUR={"steps": [{"x": 20, "y": 40, "w": 340, "h": 150, "t": "Fuel blending", "d": "NH₃ and H₂ are blended. The NH₃/H₂ ratio is the main test variable."}, {"x": 410, "y": 50, "w": 190, "h": 230, "t": "Engine on the test bench", "d": "An engine intended for an ammonia-fuelled yacht. The test plan varies fuel composition and air–fuel ratio."}, {"x": 590, "y": 10, "w": 350, "h": 262, "t": "Dynamometer and exhaust", "d": "Torque and speed on the dynamometer; exhaust gas analysed for NOx and unburned NH₃."}, {"x": 120, "y": 280, "w": 290, "h": 100, "t": "From pressure trace to heat release", "d": "Cylinder pressure over crank angle → heat-release analysis in Python. I built this workflow on public engine datasets."}, {"x": 10, "y": 6, "w": 940, "h": 372, "t": "My role", "d": "I prepared the test plan (experiments, objectives, quantities), observed the tests and logged data. The test-bench team ran the engine."}], "ui": {"prev": "Previous step", "next": "Next step", "play": "▶ Play tour", "pause": "❚❚ Pause", "step": "Step"}, "interval": 6500};</script>
+<script src="../diagram-tour.js"></script>
 </body>
 </html>

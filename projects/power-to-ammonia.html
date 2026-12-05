@@ -99,7 +99,7 @@ footer{padding:30px max(5vw,16px);border-top:1px solid var(--rule);color:var(--m
 <div class="wrap">
 <div class="kicker">Case study · INP Greifswald · Research Scientist · 2024 – present</div>
 <h1>Designing and integrating a containerized Power-to-Ammonia pilot plant</h1>
-<p class="lede">From an empty site to a plant being prepared for its first experiments: plot plan, foundations, pipe and cable routing, P&amp;IDs, ammonia storage, and integration of the PSA and Haber–Bosch synthesis containers. A dynamic synthesis campaign is being planned, and equipment and plant-level models are in development.</p>
+<p class="lede">From an empty site to a plant being prepared for its first experiments: plot plan, site and foundation input, pipe and cable routing, P&amp;IDs, ammonia storage, and integration of the PSA and Haber–Bosch synthesis containers. A dynamic synthesis campaign is being planned, and equipment and plant-level models are in development.</p>
 <div class="figs">
 <div><b>&lt;150 bar</b><span>design pressure limit</span></div>
 <div><b>&lt;600 °C</b><span>design temperature limit</span></div>
@@ -195,10 +195,10 @@ footer{padding:30px max(5vw,16px);border-top:1px solid var(--rule);color:var(--m
 <li>Routed the heavy power cables through the test field to every container.</li></ul>
 <div class="kw"><span>Plot plan</span><span>Pipe routing</span><span>Cable routing</span><span>Modular plant</span></div></div>
 
-<div class="phase reveal"><div class="tag">Civil interface</div><h3>Soil analysis and foundations</h3>
-<ul><li>Soil (geotechnical) analysis of the site together with civil engineers.</li>
-<li>Foundation planning for each container based on its loads and position, followed by construction support.</li></ul>
-<div class="kw"><span>Geotechnical survey</span><span>Foundation planning</span><span>Construction coordination</span></div></div>
+<div class="phase reveal"><div class="tag">Civil interface</div><h3>Site and foundation input</h3>
+<ul><li>Reviewed the site's soil report and compiled the container weights to make a preliminary check of which containers could stand directly on the ground and which would need a foundation; strip and screw foundations were considered as options. The final foundation design was made by the civil engineers.</li>
+<li>Because the report noted groundwater, briefly looked into the base requirements: whether a chemical-resistant sealed floor under German water-protection law (WHG) was needed or whether a compacted gravel base would be enough.</li></ul>
+<div class="kw"><span>Soil-report review</span><span>Foundation screening</span><span>Civil-engineering interface</span></div></div>
 
 <div class="phase reveal"><div class="tag">Process engineering</div><h3>Test-field PFDs, P&amp;IDs and interfaces</h3>
 <ul><li>Developed the PFDs and P&amp;IDs for the complete test field, connecting the PSA (N₂) and HBS (Haber–Bosch synthesis) package units to the plant.</li>
@@ -309,5 +309,8 @@ const tio=new IntersectionObserver(es=>{if(es[0].isIntersecting){tl.style.setPro
 tio.observe(tl);
 }
 </script>
+
+<script>window.TOUR={"steps": [{"x": 80, "y": 55, "w": 180, "h": 300, "t": "H₂ and N₂ supply", "d": "Hydrogen comes from electrolysis; the PSA container makes nitrogen from air. My part: battery limits for the supplier packages and the mechanical and electrical integration of the PSA container."}, {"x": 318, "y": 168, "w": 130, "h": 98, "t": "Mixing and compression", "d": "H₂ and N₂ are mixed at a planned ratio of 1:1 to 4:1 and compressed to synthesis pressure."}, {"x": 484, "y": 86, "w": 272, "h": 238, "t": "Haber–Bosch synthesis container", "d": "Two catalytic reactors (R-1, R-2) with an internal heat exchanger. My DOE plan for dynamic operation varies pressure, temperature, flow (incl. load changes) and H₂:N₂ ratio, and records conversion, temperature profiles, start-up/shut-down response and energy use."}, {"x": 330, "y": 14, "w": 582, "h": 244, "t": "Separation and recycle", "d": "Ammonia is condensed and separated. Unreacted H₂ and N₂ return to the loop."}, {"x": 752, "y": 302, "w": 186, "h": 96, "t": "Pressure-liquefied NH₃ storage", "d": "I selected the storage concept, specified the container and placed the order."}, {"x": 14, "y": 8, "w": 932, "h": 404, "t": "My role on the test field", "d": "Test-field layout, PFDs and P&IDs, procurement, container integration, HAZOP measures and the DOE plan. In parallel: a Python system model built from literature-based data (in progress). The test campaign itself is still in preparation."}], "ui": {"prev": "Previous step", "next": "Next step", "play": "▶ Play tour", "pause": "❚❚ Pause", "step": "Step"}, "interval": 6500};</script>
+<script src="../diagram-tour.js"></script>
 </body>
 </html>
