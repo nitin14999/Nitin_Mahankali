@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power-to-Ammonia Pilot Plant | Nitin Mahankali</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2313252c' stroke='%232c4a54' stroke-width='1.5'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='IBM Plex Sans Condensed, Arial Narrow, Arial, sans-serif' font-weight='700' font-size='28' letter-spacing='-0.5' fill='%23e8eff1'%3ENM%3C/text%3E%3Crect x='14' y='48' width='12' height='4' rx='2' fill='%234cc6d1'/%3E%3Crect x='26' y='48' width='12' height='4' fill='%23a993ff'/%3E%3Crect x='38' y='48' width='12' height='4' rx='2' fill='%23ff7a52'/%3E%3C/svg%3E">
+<link rel="alternate" hreflang="en" href="https://nitin14999.github.io/Nitin_Mahankali/projects/power-to-ammonia.html">
+<link rel="alternate" hreflang="de" href="https://nitin14999.github.io/Nitin_Mahankali/de/projects/power-to-ammonia.html">
+<link rel="alternate" hreflang="x-default" href="https://nitin14999.github.io/Nitin_Mahankali/projects/power-to-ammonia.html">
+<meta name="description" content="Case study: design, integration, planned dynamic Haber–Bosch experiments and plant-level modelling of a containerized Power-to-Ammonia pilot plant at INP Greifswald.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a confident engineering case study, factual, first person, no fluff.
+   IDEA: a process engineering drawing sheet: line colours, title block, tag labels.
+   PICTURE: the pilot-plant process loop drawn as a live block flow diagram with gas moving through it.
+   COLOUR and TYPE: drawing-paper white, ink, H2 vermilion, N2 teal, NH3 violet; IBM Plex Sans Condensed + Plex Sans.
+   LAYOUT: headline + key figures, then the diagram full width, then phases, decisions, story, model, skills. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfbf8,#0f1418);--paper:light-dark(#ffffff,#151c21);--ink:light-dark(#141a1f,#e9edef);
+--mute:light-dark(#56606a,#9aa6ae);--rule:light-dark(#d9ddd8,#2a343b);
+--h2:light-dark(#d4441c,#ff7a52);--n2:light-dark(#0b7a86,#4cc6d1);--nh3:light-dark(#5b3fb5,#a993ff);--soft:light-dark(#f1f2ee,#1b2329)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"IBM Plex Sans Condensed","IBM Plex Sans",sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px);max-width:26ch}
+h2{font-size:clamp(26px,3vw,34px);margin-bottom:18px}
+h3{font-size:20px;margin-bottom:8px}
+p{margin:0 0 14px;max-width:68ch}
+a{color:var(--n2)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.paper{background:var(--paper);border-block:1px solid var(--rule)}
+nav{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;padding:14px max(5vw,16px);border-bottom:1px solid var(--rule);background:var(--paper)}
+nav a{color:var(--ink);text-decoration:none;font-weight:500;padding:10px 0}
+nav .logo{font-family:"IBM Plex Sans Condensed","IBM Plex Sans",sans-serif;font-weight:700;font-size:20px;margin-right:auto}
+.kicker{color:var(--mute);font-weight:500;margin-bottom:14px}
+.lede{font-size:18.5px;color:var(--mute);margin-top:18px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:30px;border-top:2px solid var(--ink)}
+.figs div{padding:14px 16px 4px 0;border-right:1px solid var(--rule);margin-right:16px}
+.figs div:last-child{border:0}
+.figs b{display:block;font:700 clamp(26px,3.2vw,36px)/1.1 "IBM Plex Sans Condensed","IBM Plex Sans",sans-serif;white-space:nowrap}
+.figs span{color:var(--mute);font-size:14px}
+.scroll{overflow-x:auto}
+.diagram{min-width:720px}
+.diagram svg{width:100%;height:auto;display:block}
+.cap{color:var(--mute);font-size:14px;margin-top:10px}
+.flow{stroke-dasharray:7 9;animation:run 1.6s linear infinite}
+@keyframes run{to{stroke-dashoffset:-32}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--mute);margin-top:6px}
+.legend i{display:inline-block;width:22px;height:3px;vertical-align:middle;margin-right:6px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.phases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.phase{background:var(--paper);border:1px solid var(--rule);padding:22px 22px 10px}
+.phase .tag{font:600 13px "IBM Plex Sans Condensed","IBM Plex Sans",sans-serif;color:var(--n2);margin-bottom:6px}
+.phase ul{margin:0 0 12px;padding-left:18px}.phase li{margin-bottom:7px}
+.kw{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px}
+.kw span,.skills span{font-size:13px;border:1px solid var(--rule);padding:3px 9px;border-radius:99px;background:var(--soft)}
+.decide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.decide div{border-top:3px solid var(--nh3);padding-top:14px}
+.story{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--rule);background:var(--paper)}
+.story div{padding:20px;border-right:1px solid var(--rule)}.story div:last-child{border:0}
+.story b{display:block;font:700 15px "IBM Plex Sans Condensed","IBM Plex Sans",sans-serif;margin-bottom:6px;color:var(--h2)}
+.doe{display:grid;grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr);align-items:center;gap:10px}
+.col{display:grid;gap:10px}
+.col div{background:var(--paper);border:1px solid var(--rule);padding:12px 14px;font-weight:500}
+.col small{display:block;color:var(--mute);font-weight:400;font-size:14px}
+.arrow{font-size:30px;text-align:center;color:var(--mute)}
+.model{display:grid;gap:14px}
+.eq{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.eq div{background:var(--paper);border:1px solid var(--rule);padding:12px 10px;text-align:center;font-weight:500;font-size:15px}
+.plant{background:var(--ink);color:var(--bg);padding:16px 18px;text-align:center;font:600 18px "IBM Plex Sans Condensed","IBM Plex Sans",sans-serif}
+.valid{border:2px dashed var(--h2);padding:12px 16px;text-align:center;font-weight:500}
+.timeline{position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;padding-top:26px}
+.timeline:before{content:"";position:absolute;top:8px;left:0;height:3px;width:var(--w,0%);background:var(--n2);transition:width 1.6s ease}
+.timeline div{font-size:14px;font-weight:500;position:relative}
+.timeline div:before{content:"";position:absolute;top:-24px;left:0;width:12px;height:12px;border-radius:50%;background:var(--paper);border:3px solid var(--n2)}
+.skills{display:flex;flex-wrap:wrap;gap:8px}
+.note{font-size:14px;color:var(--mute);border-left:3px solid var(--rule);padding-left:12px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+footer{padding:30px max(5vw,16px);border-top:1px solid var(--rule);color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+@media(max-width:900px){.phases,.two,.decide{grid-template-columns:minmax(0,1fr)}.story{grid-template-columns:repeat(2,minmax(0,1fr))}.story div:nth-child(2){border-right:0}.story div{border-bottom:1px solid var(--rule)}.eq{grid-template-columns:repeat(3,minmax(0,1fr))}.timeline{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:40px}.timeline:before{display:none}}
+@media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div:nth-child(2){border:0}.story{grid-template-columns:minmax(0,1fr)}.story div{border-right:0}.doe{grid-template-columns:minmax(0,1fr)}.arrow{transform:rotate(90deg)}.eq{grid-template-columns:repeat(2,minmax(0,1fr))}.timeline{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.flow{animation:none}.reveal{opacity:1;transform:none;transition:none}.timeline:before{transition:none}}
+</style>
+</head>
+<body>
+<nav>
+<a class="logo" href="https://nitin14999.github.io/Nitin_Mahankali/" aria-label="Nitin Mahankali, home" style="display:flex;align-items:center;gap:10px;text-decoration:none"><svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#13252c" stroke="#2c4a54" stroke-width="1.5"/><text x="32" y="40" text-anchor="middle" font-family="IBM Plex Sans Condensed, Arial Narrow, Arial, sans-serif" font-weight="700" font-size="28" letter-spacing="-0.5" fill="#e8eff1">NM</text><rect x="14" y="48" width="12" height="4" rx="2" fill="#4cc6d1"/><rect x="26" y="48" width="12" height="4" fill="#a993ff"/><rect x="38" y="48" width="12" height="4" rx="2" fill="#ff7a52"/></svg>Nitin Mahankali</a>
+<a href="#work">Scope</a><a href="#decisions">Decisions</a><a href="#experiments">Experiments</a><a href="#modelling">Modelling</a>
+<a href="https://nitin14999.github.io/Nitin_Mahankali/#projects">All projects</a>
+<span class="lang" style="display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px;border:1px solid currentColor;border-radius:99px;padding:6px 12px;opacity:.9"><b>EN</b><span aria-hidden="true">|</span><a href="../de/projects/power-to-ammonia.html" hreflang="de" lang="de" style="text-decoration:none;padding:0" aria-label="Deutsche Version">DE</a></span>
+</nav>
+
+<header class="band">
+<div class="wrap">
+<div class="kicker">Case study · INP Greifswald · Research Scientist · 2024 – present</div>
+<h1>Designing and integrating a containerized Power-to-Ammonia pilot plant</h1>
+<p class="lede">From an empty site to a plant being prepared for its first experiments: plot plan, site and foundation input, pipe and cable routing, P&amp;IDs, ammonia storage, and integration of the PSA and Haber–Bosch synthesis containers. A dynamic synthesis campaign is being planned, and equipment and plant-level models are in development.</p>
+<div class="figs">
+<div><b>&lt;150 bar</b><span>design pressure limit</span></div>
+<div><b>&lt;600 °C</b><span>design temperature limit</span></div>
+<div><b>1:1 – 4:1</b><span>planned H₂ : N₂ feed ratios</span></div>
+<div><b>4</b><span>DOE factors planned</span></div>
+</div>
+</div>
+</header>
+
+<section class="band paper" aria-label="Process overview">
+<div class="wrap">
+<div class="scroll"><div class="diagram">
+<svg viewBox="0 0 960 420" role="img" aria-label="Block flow diagram: H2 supply and PSA nitrogen mix, are compressed, react in the HBS container with two reactors and an internal heat exchanger, ammonia is separated into pressure-liquefied storage, unreacted gas is recycled">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g font-family="IBM Plex Sans, sans-serif" font-size="14" fill="var(--ink)">
+<!-- recycle -->
+<path class="flow" d="M840 150V40H340V105" fill="none" stroke="var(--nh3)" stroke-width="3" opacity=".6"/>
+<text x="590" y="30" text-anchor="middle" fill="var(--mute)" font-size="13">Recycle of unreacted H₂ / N₂</text>
+<!-- H2 -->
+<rect x="90" y="65" width="160" height="80" rx="4" fill="var(--soft)" stroke="var(--ink)" stroke-width="1.5"/>
+<text x="170" y="100" text-anchor="middle" font-weight="600">H₂ supply</text>
+<text x="170" y="120" text-anchor="middle" fill="var(--mute)" font-size="13">from electrolysis</text>
+<path class="flow" d="M250 105H340V190" fill="none" stroke="var(--h2)" stroke-width="3.5"/>
+<circle cx="340" cy="105" r="5" fill="var(--ink)"/>
+<!-- Air / PSA -->
+<path class="flow" d="M28 300H90" fill="none" stroke="var(--mute)" stroke-width="3"/>
+<text x="30" y="288" fill="var(--mute)" font-size="13">Air</text>
+<rect x="90" y="255" width="160" height="90" rx="4" fill="var(--paper)" stroke="var(--n2)" stroke-width="2.5"/>
+<text x="170" y="292" text-anchor="middle" font-weight="600">PSA container</text>
+<text x="170" y="312" text-anchor="middle" fill="var(--mute)" font-size="13">N₂ generation</text>
+<path class="flow" d="M250 300H340V220" fill="none" stroke="var(--n2)" stroke-width="3.5"/>
+<!-- mixer / compressor -->
+<circle cx="340" cy="205" r="15" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/>
+<text x="340" y="250" text-anchor="middle" font-size="13" fill="var(--mute)">1:1 – 4:1</text>
+<path class="flow" d="M355 205H400" fill="none" stroke="var(--ink)" stroke-width="3.5"/>
+<circle cx="418" cy="205" r="18" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/>
+<path d="M404 196L432 199M404 214L432 211" stroke="var(--ink)" stroke-width="1.5"/>
+<text x="418" y="250" text-anchor="middle" font-size="13" fill="var(--mute)">compression</text>
+<path class="flow" d="M436 205H492" fill="none" stroke="var(--ink)" stroke-width="3.5"/>
+<!-- HBS -->
+<rect x="492" y="95" width="256" height="220" rx="4" fill="var(--paper)" stroke="var(--nh3)" stroke-width="2.5"/>
+<text x="620" y="122" text-anchor="middle" font-weight="600">HBS container</text>
+<rect x="516" y="140" width="48" height="140" rx="20" fill="var(--soft)" stroke="var(--ink)" stroke-width="1.5"/>
+<rect x="596" y="140" width="48" height="140" rx="20" fill="var(--soft)" stroke="var(--ink)" stroke-width="1.5"/>
+<text x="540" y="300" text-anchor="middle" font-size="12" fill="var(--mute)">R-1</text>
+<text x="620" y="300" text-anchor="middle" font-size="12" fill="var(--mute)">R-2</text>
+<path class="flow" d="M564 205H596M644 205H672" fill="none" stroke="var(--nh3)" stroke-width="3"/>
+<polyline points="672,205 680,190 690,220 700,190 710,220 720,205" fill="none" stroke="var(--h2)" stroke-width="2"/>
+<text x="696" y="300" text-anchor="middle" font-size="12" fill="var(--mute)">internal HX</text>
+<path class="flow" d="M720 205H780" fill="none" stroke="var(--nh3)" stroke-width="3.5"/>
+<!-- separator -->
+<rect x="780" y="150" width="120" height="100" rx="4" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/>
+<text x="840" y="195" text-anchor="middle" font-weight="600">Condenser /</text>
+<text x="840" y="214" text-anchor="middle" font-weight="600">separator</text>
+<path class="flow" d="M840 250V310" fill="none" stroke="var(--nh3)" stroke-width="3.5"/>
+<!-- storage -->
+<rect x="760" y="310" width="170" height="80" rx="4" fill="var(--soft)" stroke="var(--nh3)" stroke-width="2.5"/>
+<text x="845" y="345" text-anchor="middle" font-weight="600">NH₃ storage container</text>
+<text x="845" y="365" text-anchor="middle" fill="var(--mute)" font-size="13">pressure-liquefied</text>
+</g>
+</svg>
+</div></div>
+<div class="legend"><span><i style="background:var(--h2)"></i>Hydrogen</span><span><i style="background:var(--n2)"></i>Nitrogen</span><span><i style="background:var(--ink)"></i>Synthesis gas</span><span><i style="background:var(--nh3)"></i>Ammonia / loop gas</span></div>
+<p class="cap">Simplified block flow diagram of the Power-to-Ammonia test field. It's drawn for this portfolio and isn't the confidential plant P&amp;ID.</p>
+</div>
+</section>
+
+<section class="band reveal">
+<div class="wrap two">
+<div>
+<h2>The problem</h2>
+<p>Conventional Haber–Bosch plants are huge, run continuously, and use catalysts that heat up and cool down slowly. Renewable electricity fluctuates, so a decentralized green-ammonia plant has to start, stop and change load often.</p>
+<p>INP needed a containerized pilot plant to test this: one that is safe with hydrogen and pressurized ammonia, fits a real test field, and is instrumented well enough to show how a fast-response catalyst behaves under dynamic operation. There was little prior operating data to build on.</p>
+</div>
+<div>
+<h2>Role</h2>
+<p>Design engineer for the test field. Responsible for the layout, P&amp;IDs, equipment and instrumentation, safety measures and container integration, working closely with civil engineers, suppliers and the safety team. Currently planning the dynamic test campaign (DOE) and developing equipment and plant-level models.</p>
+<p class="note">Plant capacity, operating data and drawings are confidential. This page shows scope and methods. Experimental results will follow once the campaign has run.</p>
+</div>
+</div>
+</section>
+
+<section class="band reveal" id="work" style="padding-top:0">
+<div class="wrap">
+<h2>Scope of work</h2>
+<div class="timeline" id="tl">
+<div>Layout &amp; civil</div><div>PFD / P&amp;ID</div><div>Procurement</div><div>Integration</div><div>HAZOP &amp; safety</div><div>DOE planning</div><div>Modelling (ongoing)</div>
+</div>
+<div class="phases" style="margin-top:34px">
+<div class="phase reveal"><div class="tag">Site &amp; plant layout</div><h3>Plot plan for a containerized test field</h3>
+<ul><li>Arranged the process containers and supply units on the test field, covering the plot plan, safety distances and access for operation and maintenance.</li>
+<li>Planned pipe routes between containers that keep forklift lanes clear, so containers and equipment can still be moved and serviced.</li>
+<li>Routed the heavy power cables through the test field to every container.</li></ul>
+<div class="kw"><span>Plot plan</span><span>Pipe routing</span><span>Cable routing</span><span>Modular plant</span></div></div>
+
+<div class="phase reveal"><div class="tag">Civil interface</div><h3>Site and foundation input</h3>
+<ul><li>Reviewed the site's soil report and compiled the container weights to make a preliminary check of which containers could stand directly on the ground and which would need a foundation; strip and screw foundations were considered as options. The final foundation design was made by the civil engineers.</li>
+<li>Because the report noted groundwater, briefly looked into the base requirements: whether a chemical-resistant sealed floor under German water-protection law (WHG) was needed or whether a compacted gravel base would be enough.</li></ul>
+<div class="kw"><span>Soil-report review</span><span>Foundation screening</span><span>Civil-engineering interface</span></div></div>
+
+<div class="phase reveal"><div class="tag">Process engineering</div><h3>Test-field PFDs, P&amp;IDs and interfaces</h3>
+<ul><li>Developed the PFDs and P&amp;IDs for the complete test field, connecting the PSA (N₂) and HBS (Haber–Bosch synthesis) package units to the plant.</li>
+<li>Defined the interface points (battery limits) between the supplier packages and the test field. The suppliers engineered the packages' internal P&amp;IDs.</li>
+<li>Designed the concepts for the exhaust and vent system and for the plant safety system.</li>
+<li>Design envelope below 150 bar and 600 °C, with planned H₂ : N₂ feed ratios from 1:1 to 4:1.</li></ul>
+<div class="kw"><span>PFD</span><span>P&amp;ID</span><span>Battery limits</span><span>Package-unit integration</span><span>Vent &amp; exhaust system</span><span>Safety concept</span></div></div>
+
+<div class="phase reveal"><div class="tag">Equipment &amp; procurement</div><h3>Ammonia storage and plant equipment</h3>
+<ul><li>Selected the storage concept, specified a <strong>pressure-liquefied ammonia storage container</strong>, and planned and placed the order.</li>
+<li>Designed, specified and procured the plant equipment and instrumentation.</li></ul>
+<div class="kw"><span>Technical specification</span><span>Vendor coordination</span><span>Instrumentation</span><span>NH₃ storage</span></div></div>
+
+<div class="phase reveal"><div class="tag">System integration</div><h3>PSA and HBS containers</h3>
+<ul><li>Integrated the PSA and HBS containers <strong>mechanically</strong> (process piping and tie-ins) and <strong>electrically</strong> (power, signals and instrumentation) with the other containers.</li>
+<li>Defined the interfaces between supplier containers and the INP infrastructure.</li></ul>
+<div class="kw"><span>Mechanical tie-ins</span><span>Electrical integration</span><span>I&amp;C interfaces</span></div></div>
+
+<div class="phase reveal"><div class="tag">Safety</div><h3>HAZOP and safety devices</h3>
+<ul><li>Took part in the hazard (HAZOP) workshops, implemented the resulting safety measures, and specified and procured the safety devices.</li></ul>
+<div class="kw"><span>HAZOP</span><span>H₂ / NH₃ safety</span><span>Safety devices</span></div></div>
+</div>
+</div>
+</section>
+
+<section class="band paper reveal" id="decisions">
+<div class="wrap">
+<h2>Key engineering decisions</h2>
+<div class="decide">
+<div><h3>Pressure-liquefied NH₃ storage</h3><p>Ammonia is stored as a liquid under its own vapour pressure. At pilot scale this is simpler and needs less infrastructure than refrigerated storage, and it matches how the ammonia is handled downstream.</p></div>
+<div><h3>Layout built around access</h3><p>Pipe and cable routes were laid out to keep forklift lanes clear. In a test field, containers and equipment get moved and exchanged, so access was a design requirement and not left until afterwards.</p></div>
+<div><h3>DOE-based test planning</h3><p>The planned operating points are derived from the reactor and catalyst limits. A designed experiment will show main effects and interactions with far fewer runs, and every run will also serve as model-validation data.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band reveal" id="experiments">
+<div class="wrap">
+<h2>Planned dynamic Haber–Bosch campaign</h2>
+<p>The catalyst heats up and cools down much faster than conventional ammonia-synthesis catalysts, which is what makes flexible operation possible. The campaign now in preparation is designed to measure exactly this dynamic behaviour.</p>
+<div class="doe" style="margin-top:22px">
+<div class="col">
+<div>Pressure<small>below 150 bar</small></div>
+<div>Temperature<small>below 600 °C</small></div>
+<div>Total flow rate<small>load changes</small></div>
+<div>H₂ : N₂ ratio<small>from 1:1 to 4:1</small></div>
+</div>
+<div class="arrow" aria-hidden="true">→</div>
+<div class="col">
+<div>NH₃ conversion<small>vs. pressure, temperature and flow</small></div>
+<div>Reactor temperature profiles<small>heat flow across the reactor and internal HX</small></div>
+<div>Start-up / shutdown response<small>time until NH₃ is produced</small></div>
+<div>Energy consumption<small>for the energy balance and model</small></div>
+</div>
+</div>
+<p class="cap">Left: factors to be varied (DOE inputs). Right: responses to be measured.</p>
+</div>
+</section>
+
+<section class="band paper reveal">
+<div class="wrap">
+<h2>The main challenge: very little data to start from</h2>
+<div class="story">
+<div><b>Challenge</b>There was almost no operating data for this reactor and catalyst under dynamic conditions. Initially, only the temperature development could be observed.</div>
+<div><b>Risk</b>Unstructured testing would take too long and produce data that can't be compared or used for a model.</div>
+<div><b>Approach</b>The plant team secured gas-tightness and N₂ supply first. Operating windows being defined from the reactor and catalyst limits, with a DOE plan to cut the number of runs and dedicated start-up and shutdown tests.</div>
+<div><b>Goal</b>A structured dataset for every operating point, covering conversion, temperature profiles and energy, that can feed directly into the plant model.</div>
+</div>
+</div>
+</section>
+
+<section class="band reveal" id="modelling">
+<div class="wrap">
+<h2>From equipment models to a plant model (in progress)</h2>
+<p>Each piece of equipment is modelled separately (mass and energy balances, plus dynamic behaviour where it matters). The equipment models are being connected into one plant-level model, which will be validated against pilot-plant data once the campaign has run. Until then, I build and test the models on literature-based reactor data, generated to be as close as possible to realistic operation and analysed in Python.</p>
+<div class="model" style="margin-top:20px">
+<div class="eq"><div>PSA (N₂)</div><div>Compressor</div><div>Synthesis reactor</div><div>Heat exchanger</div><div>Separator</div><div>NH₃ storage</div></div>
+<div class="arrow" aria-hidden="true">↓</div>
+<div class="plant">Dynamic plant-level model of the Power-to-Ammonia test field</div>
+<div class="valid">Planned validation against campaign data: conversion, temperature profiles, energy</div>
+</div>
+<p class="cap">Work in progress: Python-based 0D / dynamic modelling, intended to grow into a digital twin of the test field.</p>
+</div>
+</section>
+
+<section class="band paper reveal">
+<div class="wrap two">
+<div>
+<h2>Next steps</h2>
+<p>Finish the test plan and run the dynamic campaign, then validate the reactor and plant models against the measured start-up and load-change behaviour. After that, the plant model can test operating strategies under real renewable power profiles before they are tried on the plant.</p>
+</div>
+<div>
+<h2>Skills shown</h2>
+<div class="skills"><span>Plant layout</span><span>PFD / P&amp;ID</span><span>Equipment specification</span><span>Procurement</span><span>Civil interface</span><span>Mechanical &amp; electrical integration</span><span>HAZOP</span><span>Haber–Bosch</span><span>PSA</span><span>DOE planning</span><span>Dynamic operation</span><span>Process modelling</span><span>Python</span></div>
+</div>
+</div>
+</section>
+
+<footer><span>© 2026 Nitin Mahankali · Mechanical Engineer · Research Scientist</span><a href="https://nitin14999.github.io/Nitin_Mahankali/#projects">← Back to projects</a></footer>
+
+<script>
+{
+const els=document.querySelectorAll('.reveal');
+const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}},{threshold:.12});
+els.forEach(el=>io.observe(el));
+const tl=document.getElementById('tl');
+const tio=new IntersectionObserver(es=>{if(es[0].isIntersecting){tl.style.setProperty('--w','100%');tio.disconnect()}},{threshold:.5});
+tio.observe(tl);
+}
+</script>
+
+<script>window.TOUR={"steps": [{"x": 80, "y": 55, "w": 180, "h": 300, "t": "H₂ and N₂ supply", "d": "Hydrogen comes from electrolysis; the PSA container makes nitrogen from air. My part: battery limits for the supplier packages and the mechanical and electrical integration of the PSA container."}, {"x": 318, "y": 168, "w": 130, "h": 98, "t": "Mixing and compression", "d": "H₂ and N₂ are mixed at a planned ratio of 1:1 to 4:1 and compressed to synthesis pressure."}, {"x": 484, "y": 86, "w": 272, "h": 238, "t": "Haber–Bosch synthesis container", "d": "Two catalytic reactors (R-1, R-2) with an internal heat exchanger. My DOE plan for dynamic operation varies pressure, temperature, flow (incl. load changes) and H₂:N₂ ratio, and records conversion, temperature profiles, start-up/shut-down response and energy use."}, {"x": 330, "y": 14, "w": 582, "h": 244, "t": "Separation and recycle", "d": "Ammonia is condensed and separated. Unreacted H₂ and N₂ return to the loop."}, {"x": 752, "y": 302, "w": 186, "h": 96, "t": "Pressure-liquefied NH₃ storage", "d": "I selected the storage concept, specified the container and placed the order."}, {"x": 14, "y": 8, "w": 932, "h": 404, "t": "My role on the test field", "d": "Test-field layout, PFDs and P&IDs, procurement, container integration, HAZOP measures and the DOE plan. In parallel: a Python system model built from literature-based data (in progress). The test campaign itself is still in preparation."}], "ui": {"prev": "Previous step", "next": "Next step", "play": "▶ Play tour", "pause": "❚❚ Pause", "step": "Step"}, "interval": 6500};</script>
+<script src="../diagram-tour.js"></script>
+</body>
+</html>
